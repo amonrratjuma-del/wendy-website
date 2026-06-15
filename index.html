@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wendy's Bike Rentals | Koh Samui</title>
+<style>
+/* ── Base ── */
+:root{--pink:#d12b88;--pink-light:#fdf0f8;--pink-mid:#f0b6d6;--dark:#111;--line:#eeeeee;--green:#16a34a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,Arial,sans-serif;background:#fff;color:var(--dark);overflow-x:hidden}
+.wrap{max-width:1100px;margin:auto;padding:32px 20px}
+a{text-decoration:none}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:700;cursor:pointer}
+.btn-pink{background:var(--pink);color:#fff}
+.btn-pink:hover{background:#b82278}
+.btn-ghost{background:#fff;color:var(--pink);border:1.5px solid var(--pink-mid)}
+.btn-ghost:hover{background:var(--pink-light)}
+.btn-blue{background:#4285f4;color:#fff}
+.btn-blue:hover{background:#3367d6}
+.btn-white{background:#fff;color:var(--pink)}
+.btn-outline-white{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.btn-outline-white:hover{background:rgba(255,255,255,.1)}
+
+/* ── Hero ── */
+.hero{width:100%;height:100vh;min-height:680px;position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:#07151a url('images/koh-samui-hero.png') center center/cover no-repeat}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,12,16,.9) 0%,rgba(3,16,20,.72) 36%,rgba(3,13,16,.25) 60%,rgba(2,9,12,.08) 100%),linear-gradient(180deg,rgba(2,8,10,.12),rgba(2,8,10,.34));pointer-events:none}
+.hero::after{content:'';position:absolute;inset:auto 0 0;height:30%;z-index:-1;background:linear-gradient(0deg,rgba(2,9,12,.62),transparent);pointer-events:none}
+.hero-inner{width:100%;height:100%;padding:clamp(36px,6vh,72px) clamp(28px,6vw,92px);display:grid;grid-template-columns:minmax(420px,.82fr) minmax(520px,1.18fr);align-items:center;gap:2vw}
+.hero-copy{position:relative;z-index:3;min-width:0;max-width:680px}
+.hero-location{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;color:rgba(255,255,255,.72);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.hero-location::before{content:'';width:22px;height:1px;background:var(--pink);box-shadow:0 0 12px rgba(209,43,136,.8)}
+.hero-h1{max-width:none;margin:0 0 18px;color:#fff;font-size:clamp(62px,6.8vw,108px);font-weight:900;line-height:.84;letter-spacing:-.052em;text-transform:uppercase;text-shadow:0 3px 28px rgba(0,0,0,.42)}
+.hero-h1-line{display:block;white-space:nowrap}
+.hero-brand-line{margin:0 0 20px;color:var(--pink);background:transparent;font-size:clamp(24px,2.35vw,38px);font-weight:850;line-height:1;letter-spacing:.015em;text-transform:uppercase;text-shadow:0 3px 22px rgba(0,0,0,.45)}
+.hero-sub-new{max-width:610px;margin:0 0 30px;color:rgba(255,255,255,.9);font-size:clamp(15px,1.25vw,19px);line-height:1.55;text-shadow:0 2px 14px rgba(0,0,0,.48)}
+.hero-cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+.hero-btn-book,.hero-btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:14px 24px;border-radius:12px;font-size:15px;font-weight:800;text-decoration:none;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.hero-btn-book{border:1px solid var(--pink);background:var(--pink);box-shadow:0 12px 30px rgba(209,43,136,.3);color:#fff}
+.hero-btn-book:hover{background:#b82278;box-shadow:0 15px 34px rgba(209,43,136,.4);transform:translateY(-2px)}
+.hero-btn-wa{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.09);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero-btn-wa:hover{border-color:rgba(255,255,255,.48);background:rgba(255,255,255,.15);transform:translateY(-2px)}
+.hero-trust{display:flex;flex-wrap:wrap;gap:8px}
+.hero-trust-item{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(4,20,29,.42);color:rgba(255,255,255,.78);font-size:12px;font-weight:600;white-space:nowrap;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero-trust-item svg{width:15px;height:15px;flex-shrink:0;fill:var(--pink)}
+.hero-visual{position:relative;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;min-width:0}
+.hero-visual::before{content:'';position:absolute;left:50%;bottom:clamp(58px,9vh,112px);width:min(470px,47vw);height:min(340px,44vh);transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,214,143,.32) 0%,rgba(255,154,91,.14) 38%,transparent 73%);filter:blur(20px);pointer-events:none}
+.hero-bikes{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;width:min(820px,64vw);padding-bottom:clamp(28px,5vh,64px);filter:drop-shadow(0 9px 3px rgba(0,0,0,.34)) drop-shadow(0 28px 18px rgba(0,0,0,.56))}
+.hero-bikes::after{content:'';position:absolute;z-index:-1;left:7%;right:7%;bottom:clamp(18px,3.2vh,42px);height:56px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.64) 0%,rgba(0,0,0,.36) 48%,transparent 76%);filter:blur(8px);transform:scaleY(.4);pointer-events:none}
+.hero-bike{display:block;flex-shrink:0;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.12) contrast(1.08) saturate(1.02) drop-shadow(0 7px 4px rgba(0,0,0,.28))}
+.hero-bike--left{position:relative;z-index:1;width:35%;max-width:285px;opacity:.94;transform:rotate(-5deg) translate(48px,20px)}
+.hero-bike--center{position:relative;z-index:3;width:50%;max-width:410px;transform:translateY(-30px)}
+.hero-bike--right{position:relative;z-index:1;width:35%;max-width:285px;opacity:.94;transform:rotate(5deg) translate(-48px,20px)}
+/* hero responsive */
+@media(max-width:860px){
+  .hero{height:auto;min-height:100svh;background-position:62% center}
+  .hero::before{background:linear-gradient(180deg,rgba(2,12,16,.76) 0%,rgba(2,12,16,.48) 54%,rgba(2,10,13,.64) 100%)}
+  .hero-inner{min-height:100svh;height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(220px,34svh);align-content:center;gap:8px;padding:28px 20px 18px}
+  .hero-copy{text-align:center;max-width:680px;margin:0 auto}
+  .hero-location,.hero-cta-row,.hero-trust{justify-content:center}
+  .hero-h1{margin-right:auto;margin-left:auto;font-size:clamp(45px,11vw,68px);line-height:.87}
+  .hero-brand-line{font-size:clamp(21px,5.5vw,32px)}
+  .hero-sub-new{margin-right:auto;margin-left:auto;margin-bottom:20px}
+  .hero-cta-row{margin-bottom:18px}
+  .hero-visual{min-height:220px}
+  .hero-bikes{width:min(700px,112vw);padding-bottom:0}
+  .hero-bike--left,.hero-bike--right{max-width:205px}
+  .hero-bike--center{max-width:285px}
+}
+@media(max-width:480px){
+  .hero-inner{grid-template-rows:auto minmax(190px,28svh);padding:22px 16px 12px}
+  .hero-location{margin-bottom:10px;font-size:10px}
+  .hero-h1{margin-bottom:13px;font-size:clamp(38px,11vw,52px);letter-spacing:-.055em}
+  .hero-brand-line{margin-bottom:14px;font-size:clamp(19px,5.5vw,26px)}
+  .hero-sub-new{margin-bottom:16px;font-size:14px;line-height:1.45}
+  .hero-cta-row{margin-bottom:14px}
+  .hero-btn-book,.hero-btn-wa{min-height:47px;padding:12px 16px;font-size:13px}
+  .hero-trust{gap:6px}
+  .hero-trust-item{padding:5px 8px;font-size:10px}
+  .hero-bikes{width:118vw}
+  .hero-bike--left{transform:rotate(-5deg) translate(25px,12px)}
+  .hero-bike--center{transform:translateY(-10px)}
+  .hero-bike--right{transform:rotate(5deg) translate(-25px,12px)}
+}
+@media(max-height:740px) and (min-width:861px){
+  .hero{min-height:620px}
+  .hero-inner{padding-top:28px;padding-bottom:24px}
+  .hero-h1{font-size:clamp(52px,5.7vw,78px)}
+}
+.notice-yellow{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.7;margin-bottom:14px}
+.notice-pink{background:#fff;border:1.5px solid var(--pink-mid);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.7}
+.notice-pink strong{color:var(--pink)}
+
+/* ── Section ── */
+.section{margin-top:80px}
+.section-header{margin-bottom:28px}
+.section-header h2{font-size:26px;font-weight:800;margin-bottom:5px}
+.section-header p{font-size:14px;color:#999}
+
+/* ── Bike Cards ── */
+.bikes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bike-card{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 12px rgba(0,0,0,.05);transition:box-shadow .2s,transform .2s}
+.bike-card:hover{box-shadow:0 2px 4px rgba(0,0,0,.05),0 10px 24px rgba(0,0,0,.09);transform:translateY(-2px)}
+.bike-img-wrap{background:#f3f4f6;height:220px;display:flex;align-items:center;justify-content:center;padding:16px 20px;border-bottom:1px solid #eee}
+.bike-img-wrap img{max-height:185px;width:auto;max-width:100%;object-fit:contain;display:block;mix-blend-mode:multiply;filter:contrast(1.03);transition:transform .3s ease}
+.bike-img-wrap img:hover{transform:scale(1.04)}
+@media(max-width:860px){.bike-img-wrap{height:180px}.bike-img-wrap img{max-height:148px}}
+.bike-body{padding:13px 15px 15px}
+.bike-name{font-size:15px;font-weight:800;margin-bottom:3px;color:#111}
+.bike-desc{font-size:12px;color:#888;line-height:1.5;margin-bottom:12px}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid #eee}
+.price-label{font-size:12px;color:#aaa}
+.price-value{font-size:18px;font-weight:800;color:var(--pink)}
+
+/* ── Reviews ── */
+.reviews-hero{display:flex;align-items:center;gap:28px;margin-bottom:32px;flex-wrap:wrap}
+.reviews-big-score{font-size:64px;font-weight:800;line-height:1;letter-spacing:-2px}
+.reviews-big-meta{display:flex;flex-direction:column;gap:6px}
+.reviews-big-stars{color:#f59e0b;font-size:22px;letter-spacing:3px;line-height:1}
+.reviews-big-label{font-size:14px;color:#666;font-weight:500}
+.reviews-google-badge{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #eee;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;color:#555;margin-top:4px;width:fit-content}
+/* Carousel */
+.carousel-outer{overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%)}
+.carousel-track{--cw:320px;--gap:18px;display:flex;gap:var(--gap);align-items:stretch;animation:cscroll 32s linear infinite}
+.carousel-outer:hover .carousel-track{animation-play-state:paused}
+@keyframes cscroll{to{transform:translateX(calc((var(--cw) + var(--gap)) * -3))}}
+/* card */
+.review-card{width:var(--cw,320px);flex-shrink:0;background:#fff;border:1px solid #eee;border-radius:16px;padding:22px 22px 20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;transition:box-shadow .2s}
+.review-card:hover{box-shadow:0 2px 8px rgba(0,0,0,.06),0 12px 28px rgba(0,0,0,.10)}
+.review-card::before{content:'\201C';position:absolute;top:10px;right:16px;font-size:56px;line-height:1;color:#f0f0f0;font-family:Georgia,serif;pointer-events:none;user-select:none}
+/* header row */
+.rc-header{display:flex;align-items:center;gap:12px}
+.rc-avatar-wrap{width:52px;height:52px;flex-shrink:0}
+.rc-photo{width:52px;height:52px;border-radius:50%;object-fit:cover;display:block;border:2px solid #eee}
+.rc-avatar-fallback{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:#fff;flex-shrink:0}
+.rc-meta{display:flex;flex-direction:column;gap:3px;min-width:0;overflow:hidden}
+.rc-name{font-size:15px;font-weight:700;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-google{display:inline-flex;align-items:center;gap:5px}
+.rc-google-text{font-size:12px;color:#888;font-weight:500}
+/* stars + date */
+.rc-rating-row{display:flex;align-items:center;gap:10px}
+.rc-stars{color:#f59e0b;font-size:15px;letter-spacing:1.5px;line-height:1}
+.rc-date{font-size:12px;color:#bbb;font-weight:400}
+/* text */
+.rc-text{font-size:14px;color:#444;line-height:1.75;margin:0;flex:1}
+/* view all button */
+.reviews-cta{text-align:center;margin-top:28px}
+.reviews-cta-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #eee;border-radius:12px;padding:12px 24px;font-size:14px;font-weight:600;color:#555;transition:border-color .2s,color .2s,box-shadow .2s;text-decoration:none}
+.reviews-cta-btn:hover{border-color:var(--pink);color:var(--pink);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+/* mobile: disable animation, enable swipe */
+@media(max-width:860px){
+  .carousel-outer{overflow-x:auto;overflow-y:hidden;mask-image:none;-webkit-mask-image:none;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .carousel-outer::-webkit-scrollbar{display:none}
+  .carousel-track{animation:none}
+  .carousel-clone{display:none}
+  .review-card{width:280px}
+}
+
+/* ── Location ── */
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.loc-info-card{height:330px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.loc-shop-name{font-size:19px;font-weight:800;margin-bottom:20px}
+.loc-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.loc-row:last-of-type{margin-bottom:20px}
+.loc-icon{width:38px;height:38px;border-radius:50%;background:var(--pink-light);border:1px solid var(--pink-mid);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.loc-icon svg{width:17px;height:17px;fill:var(--pink)}
+.loc-text{padding-top:8px;font-size:14px;color:#444;line-height:1.65}
+.loc-text strong{display:block;font-size:13px;color:#999;font-weight:600;margin-bottom:1px;text-transform:uppercase;letter-spacing:.5px}
+.loc-right{display:flex;flex-direction:column;gap:16px}
+.map-card{width:100%;height:330px;border:1px solid #d7dce3;border-radius:24px;position:relative;overflow:hidden;background:#e5e7eb;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.map-card iframe{display:block;width:100%;height:100%;border:0}
+.map-open-link{position:absolute;right:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:10px;background:var(--pink);box-shadow:0 5px 16px rgba(0,0,0,.24);color:#fff;font-size:12px;font-weight:800;transition:background .2s,transform .2s}
+.map-open-link:hover{background:#b82278;transform:translateY(-1px)}
+@media(max-width:860px){.loc-info-card{height:auto}.map-card{height:320px}}
+.trust-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.loc-grid>.trust-strip{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
+.trust-item{display:flex;align-items:flex-start;gap:10px;background:var(--pink-light);border:1px solid var(--pink-mid);border-radius:14px;padding:13px 14px}
+.trust-check{width:26px;height:26px;background:var(--pink);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.trust-check svg{width:13px;height:13px;fill:#fff}
+.trust-text{font-size:13px;font-weight:600;color:#9d1e68;line-height:1.45}
+
+/* ── CTA Bar ── */
+.cta-bar{background:linear-gradient(130deg,#d12b88 0%,#a01870 100%);border-radius:22px;padding:34px 40px;margin-top:52px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta-bar-text h2{color:#fff;font-size:24px;margin-bottom:4px}
+.cta-bar-text p{color:rgba(255,255,255,.8);font-size:14px}
+.cta-bar-btns{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ── Booking ── */
+.booking{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px}
+.booking>*{min-width:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 8px 20px rgba(0,0,0,.07)}
+.info ul{padding-left:20px;line-height:2;font-size:15px;color:#444}
+.passport-deposit{display:flex;align-items:center;gap:13px;margin-bottom:14px;padding:14px 16px;border:2px solid var(--pink);border-radius:15px;background:linear-gradient(135deg,#fff4fa,#fce4f2);box-shadow:0 7px 18px rgba(209,43,136,.12)}
+.passport-deposit-icon{display:flex;align-items:center;justify-content:center;width:42px;height:42px;flex-shrink:0;border-radius:12px;background:var(--pink);color:#fff}
+.passport-deposit-icon svg{width:22px;height:22px;fill:currentColor}
+.passport-deposit-text strong{display:block;margin-bottom:2px;color:var(--pink);font-size:15px;font-weight:900;letter-spacing:.02em}
+.passport-deposit-text span{display:block;color:#333;font-size:14px;font-weight:700;line-height:1.4}
+.form{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{min-width:0;font-weight:700;font-size:14px}
+input,select,textarea{display:block;width:100%;max-width:100%;min-width:0;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:15px;margin-top:6px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pink-mid);border-color:var(--pink)}
+textarea{min-height:86px}
+.summary{background:#111;color:#fff;border-radius:18px;padding:18px;margin-top:4px}
+.summary span{color:#aaa;font-size:13px}
+.summary-rate{color:#ccc;font-size:14px;margin-top:4px}
+.summary-rate.promo{color:#86efac;font-weight:700}
+.summary-rate.error{color:#f9a8d4;font-weight:800}
+.total{font-size:28px;font-weight:900;color:#fff;margin-top:6px}
+.form .btn{max-width:100%;white-space:normal;text-align:center;line-height:1.35}
+.form .btn:disabled{cursor:not-allowed;opacity:.55}
+
+/* ── Custom Date Picker ── */
+.dp-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:15px;margin-top:6px;background:#fff;cursor:pointer;user-select:none;-webkit-user-select:none;transition:border-color .15s}
+.dp-trigger:hover{border-color:#bbb}
+.dp-trigger:focus{outline:2px solid var(--pink-mid);border-color:var(--pink)}
+.dp-trigger-text{flex:1;text-align:left;color:#111;line-height:1.2;font-size:15px}
+.dp-trigger-text.placeholder{color:#aaa}
+.dp-trigger svg{flex-shrink:0;stroke:#bbb}
+#cal-backdrop{background:transparent}
+.cal-popup{position:fixed;z-index:1000;background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.16);padding:16px;font-family:Inter,system-ui,Arial,sans-serif;width:290px}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:4px}
+.cal-month-year{font-size:14px;font-weight:800;color:#111;flex:1;text-align:center}
+.cal-nav{background:none;border:none;cursor:pointer;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#444;transition:background .15s;flex-shrink:0;line-height:1;padding:0;font-family:inherit}
+.cal-nav:hover{background:#f3f4f6}
+.cal-nav:disabled{opacity:.3;cursor:default;pointer-events:none}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:4px}
+.cal-weekdays span{text-align:center;font-size:11px;font-weight:700;color:#aaa;padding:4px 0}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-day{display:flex;align-items:center;justify-content:center;height:34px;border-radius:8px;font-size:13px;cursor:pointer;border:none;background:none;width:100%;font-family:inherit;padding:0;color:#111;-webkit-tap-highlight-color:transparent;transition:background .1s,color .1s}
+.cal-day:hover:not(.cal-day--disabled):not(.cal-day--selected):not(.cal-day--empty){background:#f3f4f6}
+.cal-day--today:not(.cal-day--selected){color:var(--pink);font-weight:800}
+.cal-day--selected{background:var(--pink)!important;color:#fff!important;font-weight:800}
+.cal-day--in-range{background:var(--pink-light)}
+.cal-day--disabled{color:#d1d5db;cursor:default;pointer-events:none}
+.cal-day--empty{cursor:default;pointer-events:none}
+@media(max-width:540px){
+  #cal-backdrop{background:rgba(0,0,0,.4)}
+  .cal-popup{width:calc(100vw - 24px);left:12px;top:50%;transform:translateY(-50%)}
+}
+@media(max-width:480px){.dp-trigger{padding:12px 10px}.dp-trigger-text{font-size:16px}}
+
+/* ── Footer ── */
+.footer{margin-top:40px;padding:20px 0;border-top:1px solid var(--line);color:#999;font-size:13px;text-align:center;line-height:1.8}
+
+/* ── Responsive ── */
+@media(max-width:860px){
+  .booking{grid-template-columns:1fr}
+  h1{font-size:36px}
+  .bikes,.quick{grid-template-columns:1fr}
+  .loc-grid{grid-template-columns:1fr}
+  .loc-right{flex-direction:column}
+  .trust-strip{grid-template-columns:1fr 1fr}
+  .loc-grid>.trust-strip{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:1fr}
+  .cta-bar{flex-direction:column;text-align:center;padding:28px 24px}
+}
+@media(max-width:480px){
+  .wrap{width:100%;max-width:100%;padding:24px 12px}
+  .section,.booking,.panel,.form,.row,.footer{width:100%;max-width:100%;min-width:0}
+  .section{margin-top:56px}
+  .booking{gap:16px}
+  .panel{padding:18px 14px;border-radius:18px}
+  .form{gap:12px}
+  input,select,textarea{font-size:16px;padding:12px 10px}
+  .summary{padding:16px 14px}
+  .total{font-size:25px}
+  .form .btn{padding:14px 12px!important;font-size:14px!important}
+  .form .btn svg{flex:0 0 auto}
+  .footer{overflow-wrap:anywhere;padding-right:4px;padding-left:4px}
+  .trust-strip{grid-template-columns:1fr}
+  .loc-grid>.trust-strip{grid-template-columns:1fr}
+  .cta-bar-btns{flex-direction:column;width:100%}
+  .cta-bar-btns .btn{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-location">Koh Samui <span aria-hidden="true">•</span> Thailand</div>
+        <h1 class="hero-h1"><span class="hero-h1-line">Your Samui</span><span class="hero-h1-line">Starts Here</span></h1>
+        <div class="hero-brand-line">Wendy's Bike Rentals</div>
+        <p class="hero-sub-new">Reliable motorbike rentals from a trusted local shop.<br>Rated 4.7★ on Google. Book in minutes on WhatsApp.</p>
+        <div class="hero-cta-row">
+          <a class="hero-btn-book" href="#booking">Send Booking Request</a>
+          <a class="hero-btn-wa" href="https://wa.me/66983903829" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.103 1.522 5.83L.057 23.272a.75.75 0 00.921.921l5.442-1.465A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.697 9.697 0 01-4.964-1.364l-.357-.214-3.698.996.996-3.698-.214-.357A9.697 9.697 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+            WhatsApp Us
+          </a>
+        </div>
+        <div class="hero-trust" aria-label="Rental highlights">
+          <span class="hero-trust-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.08l-5.7 2.99 1.09-6.36-4.62-4.5 6.38-.93L12 2.5z"/></svg>
+            68 Reviews
+          </span>
+          <span class="hero-trust-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13a9 9 0 0118 0v5h-6v-3H9v3H3v-5zm2 0v3h2v-3h10v3h2v-3a7 7 0 00-14 0zM9 17h6v3H9z"/></svg>
+            Free Helmet
+          </span>
+          <span class="hero-trust-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10l1.5-6h13L20 10v2a3 3 0 01-1 2.24V21h-6v-5h-2v5H5v-6.76A3 3 0 014 12v-2zm3.06-4l-.75 3h11.38l-.75-3H7.06zM6 11v1a1 1 0 002 0v-1H6zm5 0v1a1 1 0 002 0v-1h-2zm5 0v1a1 1 0 002 0v-1h-2z"/></svg>
+            Real Shop
+          </span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Honda motorbikes available to rent">
+        <div class="hero-bikes">
+          <img class="hero-bike hero-bike--left" src="images/Honda%20Click%20125%20cc.png" alt="Honda Click 125 cc rental scooter">
+          <img class="hero-bike hero-bike--center" src="images/Honda%20PCX%20160%20cc.png" alt="Honda PCX 160 cc rental scooter">
+          <img class="hero-bike hero-bike--right" src="images/Honda%20Click%20%20160%20cc.png" alt="Honda Click 160 cc rental scooter">
+        </div>
+      </div>
+    </div>
+  </section>
+
+<div class="wrap">
+
+  <!-- BIKES -->
+  <section class="section">
+    <div class="section-header">
+      <h2>Choose Your Bike</h2>
+      <p>All prices in THB. Helmet included free with every rental.</p>
+    </div>
+    <div class="bikes">
+
+      <div class="bike-card">
+        <div class="bike-img-wrap">
+          <img src="images/Honda%20Click%20125%20cc.png" alt="Honda Click 125 cc">
+        </div>
+        <div class="bike-body">
+          <div class="bike-name">Honda Click 125 cc</div>
+          <div class="bike-desc">Good for one rider. Perfect for solo trips around town.</div>
+          <div class="price-row"><span class="price-label">Per day</span><span class="price-value">300 THB</span></div>
+          <div class="price-row"><span class="price-label">3+ days</span><span class="price-value">250 THB</span></div>
+        </div>
+      </div>
+
+      <div class="bike-card">
+        <div class="bike-img-wrap">
+          <img src="images/Honda%20Click%20%20160%20cc.png" alt="Honda Click 160 cc">
+        </div>
+        <div class="bike-body">
+          <div class="bike-name">Honda Click 160 cc</div>
+          <div class="bike-desc">Great for hills. Strong engine, easy to climb slopes.</div>
+          <div class="price-row"><span class="price-label">Per day</span><span class="price-value">500 THB</span></div>
+          <div class="price-row"><span class="price-label">3+ days</span><span class="price-value">400 THB</span></div>
+        </div>
+      </div>
+
+      <div class="bike-card">
+        <div class="bike-img-wrap">
+          <img src="images/Honda%20PCX%20160%20cc.png" alt="Honda PCX 160 cc">
+        </div>
+        <div class="bike-body">
+          <div class="bike-name">Honda PCX 160 cc</div>
+          <div class="bike-desc">Great for hills with two riders. More comfort and balance.</div>
+          <div class="price-row"><span class="price-label">Per day</span><span class="price-value">600 THB</span></div>
+          <div class="price-row"><span class="price-label">3+ days</span><span class="price-value">500 THB</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section">
+
+    <!-- Rating summary -->
+    <div class="reviews-hero">
+      <div class="reviews-big-score">4.7</div>
+      <div class="reviews-big-meta">
+        <div class="reviews-big-stars">★★★★★</div>
+        <div class="reviews-big-label">Based on 68 Google Reviews</div>
+        <div class="reviews-google-badge">
+          <svg width="15" height="15" viewBox="0 0 24 24"><path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Google Reviews
+        </div>
+      </div>
+    </div>
+
+    <!-- Carousel -->
+    <div class="carousel-outer">
+      <div class="carousel-track">
+
+        <!-- ── Card 1: Cody Groves ── -->
+        <div class="review-card">
+          <div class="rc-header">
+            <div class="rc-avatar-wrap">
+              <img class="rc-photo" src="images/review1.jpg" alt="Cody Groves"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="rc-avatar-fallback" style="display:none;background:#4f46e5">C</div>
+            </div>
+            <div class="rc-meta">
+              <div class="rc-name">Cody Groves</div>
+              <div class="rc-google">
+                <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                <span class="rc-google-text">Google Review</span>
+              </div>
+            </div>
+          </div>
+          <div class="rc-rating-row"><span class="rc-stars">★★★★★</span><span class="rc-date">4 months ago</span></div>
+          <p class="rc-text">Highly recommend Wendy's bike rentals.<br><br>She was amazing to accommodate a long term bike rentals for me &amp; my friends. New clean bikes. She had a great selection for us to choose from.<br><br>Wendy is so incredibly polite &amp; gave us many local recommendations to make our visit to Koh Samui memorable. I will always rent from Wendy and recommend her business to everyone I meet.<br><br>Thankyou Wendy so much. Your fantastic 😊👌🏻</p>
+        </div>
+
+        <!-- ── Card 2: James Pearce ── -->
+        <div class="review-card">
+          <div class="rc-header">
+            <div class="rc-avatar-wrap">
+              <img class="rc-photo" src="images/review2.jpg" alt="James Pearce"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="rc-avatar-fallback" style="display:none;background:#0891b2">J</div>
+            </div>
+            <div class="rc-meta">
+              <div class="rc-name">James Pearce</div>
+              <div class="rc-google">
+                <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                <span class="rc-google-text">Google Review</span>
+              </div>
+            </div>
+          </div>
+          <div class="rc-rating-row"><span class="rc-stars">★★★★★</span><span class="rc-date">4 months ago</span></div>
+          <p class="rc-text">Rented a bike for 2 weeks from Wendy, the bikes were super new and the service was great.<br><br>Wendy's the best if you're in Ko Samui then definitely get your bikes from her.</p>
+        </div>
+
+        <!-- ── Card 3: Amit Maimon ── -->
+        <div class="review-card">
+          <div class="rc-header">
+            <div class="rc-avatar-wrap">
+              <img class="rc-photo" src="images/review3.jpg" alt="Amit Maimon"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="rc-avatar-fallback" style="display:none;background:#059669">A</div>
+            </div>
+            <div class="rc-meta">
+              <div class="rc-name">Amit Maimon</div>
+              <div class="rc-google">
+                <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                <span class="rc-google-text">Google Review</span>
+              </div>
+            </div>
+          </div>
+          <div class="rc-rating-row"><span class="rc-stars">★★★★★</span><span class="rc-date">8 months ago</span></div>
+          <p class="rc-text">We rented a Honda PCX from Wendy, the bike was in good condition and everything went smoothly.<br><br>Friendly service and fair price 👌</p>
+        </div>
+
+        <!-- ── Clones for seamless loop (hidden on mobile, aria-hidden for screen readers) ── -->
+        <div class="review-card carousel-clone" aria-hidden="true">
+          <div class="rc-header">
+            <div class="rc-avatar-wrap">
+              <img class="rc-photo" src="images/review1.jpg" alt=""
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="rc-avatar-fallback" style="display:none;background:#4f46e5">C</div>
+            </div>
+            <div class="rc-meta">
+              <div class="rc-name">Cody Groves</div>
+              <div class="rc-google">
+                <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                <span class="rc-google-text">Google Review</span>
+              </div>
+            </div>
+          </div>
+          <div class="rc-rating-row"><span class="rc-stars">★★★★★</span><span class="rc-date">4 months ago</span></div>
+          <p class="rc-text">Highly recommend Wendy's bike rentals.<br><br>She was amazing to accommodate a long term bike rentals for me &amp; my friends. New clean bikes. She had a great selection for us to choose from.<br><br>Wendy is so incredibly polite &amp; gave us many local recommendations to make our visit to Koh Samui memorable. I will always rent from Wendy and recommend her business to everyone I meet.<br><br>Thankyou Wendy so much. Your fantastic 😊👌🏻</p>
+        </div>
+
+        <div class="review-card carousel-clone" aria-hidden="true">
+          <div class="rc-header">
+            <div class="rc-avatar-wrap">
+              <img class="rc-photo" src="images/review2.jpg" alt=""
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="rc-avatar-fallback" style="display:none;background:#0891b2">J</div>
+            </div>
+            <div class="rc-meta">
+              <div class="rc-name">James Pearce</div>
+              <div class="rc-google">
+                <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                <span class="rc-google-text">Google Review</span>
+              </div>
+            </div>
+          </div>
+          <div class="rc-rating-row"><span class="rc-stars">★★★★★</span><span class="rc-date">4 months ago</span></div>
+          <p class="rc-text">Rented a bike for 2 weeks from Wendy, the bikes were super new and the service was great.<br><br>Wendy's the best if you're in Ko Samui then definitely get your bikes from her.</p>
+        </div>
+
+        <div class="review-card carousel-clone" aria-hidden="true">
+          <div class="rc-header">
+            <div class="rc-avatar-wrap">
+              <img class="rc-photo" src="images/review3.jpg" alt=""
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="rc-avatar-fallback" style="display:none;background:#059669">A</div>
+            </div>
+            <div class="rc-meta">
+              <div class="rc-name">Amit Maimon</div>
+              <div class="rc-google">
+                <svg width="13" height="13" viewBox="0 0 24 24"><path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                <span class="rc-google-text">Google Review</span>
+              </div>
+            </div>
+          </div>
+          <div class="rc-rating-row"><span class="rc-stars">★★★★★</span><span class="rc-date">8 months ago</span></div>
+          <p class="rc-text">We rented a Honda PCX from Wendy, the bike was in good condition and everything went smoothly.<br><br>Friendly service and fair price 👌</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- View all button -->
+    <div class="reviews-cta">
+      <a class="reviews-cta-btn" href="https://maps.app.goo.gl/zi5ZsPRPzYAQjgEx9" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24"><path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        View all 68 Google Reviews
+      </a>
+    </div>
+
+  </section>
+
+  <!-- LOCATION -->
+  <section class="section">
+    <div class="section-header">
+      <h2>Find Us</h2>
+      <p>Real shop in Koh Samui — verified on Google Maps.</p>
+    </div>
+    <div class="loc-grid">
+
+      <div class="loc-info-card">
+        <div class="loc-shop-name">Wendy's Bike Rentals</div>
+
+        <div class="loc-row">
+          <div class="loc-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div class="loc-text"><strong>Address</strong>80/22, 29 Suan Uthit Rd, Bo Put<br>Amphoe Ko Samui, Surat Thani 84320</div>
+        </div>
+
+        <div class="loc-row">
+          <div class="loc-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          </div>
+          <div class="loc-text"><strong>Phone / WhatsApp</strong>+66 98 390 3829</div>
+        </div>
+
+        <div class="loc-row">
+          <div class="loc-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/></svg>
+          </div>
+          <div class="loc-text"><strong>Opening Hours</strong>11:00 – 18:00, daily</div>
+        </div>
+
+      </div>
+
+      <div class="loc-right">
+        <div class="map-card">
+          <iframe
+            title="Wendy's Bike Rentals location on Google Maps"
+            src="https://www.google.com/maps?q=Wendy%27s%20Bike%20Rentals%2C%2080%2F22%2C%2029%20Suan%20Uthit%20Rd%2C%20Bo%20Put%2C%20Koh%20Samui%2C%20Surat%20Thani%2084320&amp;z=17&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+          <a class="map-open-link" href="https://maps.google.com/?q=Wendy's+Bike+Rentals+Koh+Samui" target="_blank" rel="noopener">
+            Open in Google Maps
+          </a>
+        </div>
+
+      </div>
+
+      <div class="trust-strip">
+          <div class="trust-item">
+            <div class="trust-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+            <div class="trust-text">4.7 ★ from 68 Google reviews</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+            <div class="trust-text">Physical shop, verified on Google Maps</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+            <div class="trust-text">Helmet included with every rental</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+            <div class="trust-text">Staff contacts you on WhatsApp before payment</div>
+          </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA BAR -->
+  <div class="cta-bar">
+    <div class="cta-bar-text">
+      <h2>Ready to book your bike?</h2>
+      <p>Send a request on WhatsApp — Wendy's team will confirm availability and price.</p>
+    </div>
+    <div class="cta-bar-btns">
+      <a class="btn btn-white" href="#booking">Send Booking Request</a>
+      <a class="btn btn-outline-white" href="tel:+66983903829">Call +66 98 390 3829</a>
+    </div>
+  </div>
+
+  <!-- BOOKING -->
+  <section class="section booking" id="booking">
+    <div class="info panel">
+      <h2 style="font-size:22px;margin-bottom:16px">Before You Book</h2>
+      <div class="passport-deposit">
+        <div class="passport-deposit-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 2h10a2 2 0 012 2v16a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2zm5 5a3 3 0 100 6 3 3 0 000-6zm0 1.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM7 16v1.5h8V16H7z"/></svg>
+        </div>
+        <div class="passport-deposit-text">
+          <strong>Passport Deposit Only</strong>
+          <span>No cash deposit required.</span>
+        </div>
+      </div>
+      <ul>
+        <li>Helmet included for free</li>
+        <li>Pickup and return at Wendy's shop only</li>
+        <li>Shop confirms availability by WhatsApp</li>
+        <li>Walk-in customers may be served first</li>
+        <li>Bike released if you don't arrive or reply</li>
+      </ul>
+      <div class="notice-yellow" style="margin-top:18px"><b>Booking request only</b> — final availability confirmed by WhatsApp.<br><br>We may hold the bike for 30–60 minutes after your selected pickup time. If we don't hear from you, the bike may be given to another customer.</div>
+      <div class="summary" style="margin-top:16px">
+        <span>Wendy's Bike Rentals</span>
+        <div class="total">+66 98 390 3829</div>
+        <div style="margin-top:8px;color:#ddd;font-size:13px;font-weight:600">We speak Thai and English.</div>
+      </div>
+    </div>
+    <form class="panel form">
+      <h2 style="font-size:22px">Booking Request</h2>
+      <div class="notice-pink"><strong>Booking request only — final availability confirmed by WhatsApp.</strong> After submitting, you will be redirected to WhatsApp to send your request directly to Wendy's team.</div>
+      <div class="row">
+        <label>Full name<input id="fname" placeholder="John Smith" required></label>
+        <label>WhatsApp / Phone<input id="phone" placeholder="+66..." required></label>
+      </div>
+      <div class="row">
+        <label>Pickup date
+          <div class="dp-trigger" id="dp-start-trigger" tabindex="0" role="button" onclick="calOpen('start')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();calOpen('start')}">
+            <span class="dp-trigger-text placeholder" id="dp-start-display">Select date</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <input type="hidden" id="start">
+        </label>
+        <label>Pickup time<input id="ptime" type="time" required></label>
+      </div>
+      <label>Return date <span style="color:var(--pink);font-size:12px">(minimum 2 rental days)</span>
+        <div class="dp-trigger" id="dp-end-trigger" tabindex="0" role="button" onclick="calOpen('end')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();calOpen('end')}">
+          <span class="dp-trigger-text placeholder" id="dp-end-display">Select date</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <input type="hidden" id="end">
+      </label>
+      <label>Bike model
+        <select id="bike">
+          <option value="300|250">Honda Click 125 cc</option>
+          <option value="500|400">Honda Click 160 cc</option>
+          <option value="600|500">Honda PCX 160 cc</option>
+        </select>
+      </label>
+      <div class="row">
+        <label>Nationality *
+          <select id="nationality" required>
+            <option value="">Select your nationality</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="Germany">Germany</option>
+            <option value="France">France</option>
+            <option value="Italy">Italy</option>
+            <option value="Spain">Spain</option>
+            <option value="Netherlands">Netherlands</option>
+            <option value="Australia">Australia</option>
+            <option value="United States">United States</option>
+            <option value="Canada">Canada</option>
+            <option value="Japan">Japan</option>
+            <option value="China">China</option>
+            <option value="Korea">Korea</option>
+            <option value="India">India</option>
+            <option value="Russia">Russia</option>
+            <option value="Thailand">Thailand</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <label>Hotel / Accommodation *<input id="hotel" placeholder="Hotel name or villa name" required></label>
+      </div>
+      <label>Message (optional)<textarea id="message" placeholder="Example: 2 helmets or special requests..."></textarea></label>
+      <div class="summary">
+        <span>Estimated price</span>
+        <div id="days" class="summary-rate">Select pickup and return dates</div>
+        <div class="total" id="total">— THB</div>
+        <span>Final price confirmed by Wendy's team via WhatsApp.</span>
+      </div>
+      <button class="btn btn-pink" id="booking-submit" type="button" onclick="sendRequest()" style="font-size:16px;padding:16px;justify-content:center;width:100%">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.103 1.522 5.83L.057 23.272a.75.75 0 00.921.921l5.442-1.465A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.697 9.697 0 01-4.964-1.364l-.357-.214-3.698.996.996-3.698-.214-.357A9.697 9.697 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+        Send Booking Request via WhatsApp
+      </button>
+      <p style="text-align:center;color:#aaa;font-size:12px">We may hold the bike for 30–60 minutes after your selected pickup time.</p>
+    </form>
+  </section>
+
+  <div class="footer">
+    Wendy's Bike Rentals &nbsp;·&nbsp; 80/22, 29 Suan Uthit Rd, Bo Put, Ko Samui, Surat Thani 84320<br>
+    Open 11:00 – 18:00 daily
+  </div>
+
+</div>
+
+<script>
+const DAY_MS=1000*60*60*24;
+const MIN_RENTAL_DAYS=2;
+const PROMO_DAYS=3;
+
+function toUtc(date){
+  const [y,m,d]=date.split('-').map(Number);
+  return Date.UTC(y,m-1,d);
+}
+
+function rentalDays(start,end){
+  return Math.round((toUtc(end)-toUtc(start))/DAY_MS);
+}
+
+function calc(){
+  const s=document.getElementById('start').value,e=document.getElementById('end').value;
+  const b=document.getElementById('bike').value.split('|').map(Number);
+  const daysEl=document.getElementById('days'),totalEl=document.getElementById('total');
+  const submitEl=document.getElementById('booking-submit');
+  daysEl.classList.remove('promo','error');
+  if(!s||!e){
+    daysEl.textContent='Select pickup and return dates';
+    totalEl.textContent='— THB';
+    submitEl.disabled=false;
+    return;
+  }
+  const d=rentalDays(s,e);
+  if(d<MIN_RENTAL_DAYS){
+    daysEl.textContent='Minimum rental is 2 days. Please extend your return date.';
+    daysEl.classList.add('error');
+    totalEl.textContent='— THB';
+    submitEl.disabled=true;
+    return;
+  }
+  const promo=d>=PROMO_DAYS;
+  const rate=promo?b[1]:b[0];
+  daysEl.textContent=d+' '+(d===1?'day':'days')+' × '+rate.toLocaleString()+' THB/day'+(promo?' · 3+ day rate':' · Standard rate');
+  daysEl.classList.toggle('promo',promo);
+  totalEl.textContent=(d*rate).toLocaleString()+' THB';
+  submitEl.disabled=false;
+}
+
+function sendRequest(){
+  const name=document.getElementById('fname').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const start=document.getElementById('start').value;
+  const ptime=document.getElementById('ptime').value;
+  const end=document.getElementById('end').value;
+  const bikeEl=document.getElementById('bike');
+  const bikeText=bikeEl.options[bikeEl.selectedIndex].text.split(' — ')[0];
+  const nationality=document.getElementById('nationality').value;
+  const hotel=document.getElementById('hotel').value.trim();
+  const message=document.getElementById('message').value.trim();
+  const total=document.getElementById('total').textContent;
+  const days=document.getElementById('days').textContent;
+
+  if(!name||!phone||!start||!ptime||!end||!nationality||!hotel){
+    alert('Please fill in all required fields: name, phone, pickup date, pickup time, return date, nationality, and hotel/accommodation.');
+    return;
+  }
+  if(rentalDays(start,end)<MIN_RENTAL_DAYS){
+    calc();
+    alert('Minimum rental is 2 days. Please select a valid return date.');
+    return;
+  }
+
+  const lines=[
+    "Hi Wendy's Bike Rentals! I'd like to make a booking request:",
+    "",
+    "Name: "+name,
+    "Nationality: "+nationality,
+    "Hotel / Accommodation: "+hotel,
+    "My WhatsApp/Phone: "+phone,
+    "Pickup date: "+start,
+    "Pickup time: "+ptime,
+    "Return date: "+end,
+    "Bike: "+bikeText,
+    "Pickup location: Wendy's Bike Rentals shop",
+    "Message: "+(message||"—"),
+    "Estimated price: "+total+" ("+days+")",
+    "",
+    "I understand this is a booking request only and final availability will be confirmed by your team."
+  ];
+
+  const url="https://wa.me/66826133924?text="+encodeURIComponent(lines.join("\n"));
+
+  const payload={
+    createdAt: new Date().toISOString(),
+    status: "New Request",
+    name: name,
+    phone: phone,
+    nationality: nationality,
+    hotel: hotel,
+    bike: bikeText,
+    pickupDate: start,
+    pickupTime: ptime,
+    returnDate: end,
+    days: days,
+    estimatedPrice: total,
+    message: message||"",
+    source: "Website"
+  };
+
+  fetch("https://amon-44.app.n8n.cloud/webhook/booking",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(payload)
+  }).catch(()=>{}).finally(()=>{ window.open(url,'_blank'); });
+}
+
+document.getElementById('bike').addEventListener('change',calc);
+calc();
+
+// ── Custom Date Picker ──────────────────────────────────────────
+const CAL_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+let calActive=null;
+let calViewYear=0,calViewMonth=0;
+let calStartDate=null,calEndDate=null;
+
+function calAddDays(date,n){
+  const d=new Date(date);
+  d.setDate(d.getDate()+n);
+  d.setHours(0,0,0,0);
+  return d;
+}
+
+function calDateToStr(d){
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+function calFormatDisplay(d){
+  return CAL_MONTHS[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
+}
+
+function calRender(){
+  const today=new Date(); today.setHours(0,0,0,0);
+  document.getElementById('cal-month-year').textContent=CAL_MONTHS[calViewMonth]+' '+calViewYear;
+  document.getElementById('cal-prev').disabled=(calViewYear===today.getFullYear()&&calViewMonth===today.getMonth());
+
+  let minDate=new Date(today);
+  if(calActive==='end'){
+    const base=calStartDate||today;
+    minDate=calAddDays(base,MIN_RENTAL_DAYS);
+  }
+
+  const firstWeekday=new Date(calViewYear,calViewMonth,1).getDay();
+  const lastDay=new Date(calViewYear,calViewMonth+1,0).getDate();
+  const grid=document.getElementById('cal-days');
+  grid.innerHTML='';
+
+  for(let i=0;i<firstWeekday;i++){
+    const el=document.createElement('div');
+    el.className='cal-day cal-day--empty';
+    grid.appendChild(el);
+  }
+
+  for(let n=1;n<=lastDay;n++){
+    const d=new Date(calViewYear,calViewMonth,n);
+    d.setHours(0,0,0,0);
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.textContent=n;
+    const disabled=d<minDate;
+    const isToday=d.getTime()===today.getTime();
+    const selStart=calStartDate&&d.getTime()===calStartDate.getTime();
+    const selEnd=calEndDate&&d.getTime()===calEndDate.getTime();
+    const selected=(calActive==='start'&&selStart)||(calActive==='end'&&selEnd);
+    const inRange=calStartDate&&calEndDate&&d>calStartDate&&d<calEndDate;
+    let cls='cal-day';
+    if(disabled) cls+=' cal-day--disabled';
+    else btn.addEventListener('click',()=>calSelect(new Date(d)));
+    if(selected) cls+=' cal-day--selected';
+    else if(isToday) cls+=' cal-day--today';
+    if(!selected&&inRange) cls+=' cal-day--in-range';
+    btn.className=cls;
+    grid.appendChild(btn);
+  }
+}
+
+function calOpen(which){
+  calActive=which;
+  const today=new Date(); today.setHours(0,0,0,0);
+  const cur=which==='start'?calStartDate:calEndDate;
+  calViewYear=(cur||today).getFullYear();
+  calViewMonth=(cur||today).getMonth();
+  calRender();
+
+  const popup=document.getElementById('cal-popup');
+  const backdrop=document.getElementById('cal-backdrop');
+  popup.style.display='block';
+  backdrop.style.display='block';
+
+  if(window.innerWidth>540){
+    const rect=document.getElementById('dp-'+which+'-trigger').getBoundingClientRect();
+    const pw=290,ph=345;
+    let t=rect.bottom+6, l=rect.left;
+    if(l+pw>window.innerWidth-12) l=window.innerWidth-pw-12;
+    if(l<12) l=12;
+    if(t+ph>window.innerHeight-8) t=Math.max(8,rect.top-ph-4);
+    popup.style.top=t+'px';
+    popup.style.left=l+'px';
+    popup.style.right='auto';
+    popup.style.transform='none';
+  } else {
+    popup.style.top='';
+    popup.style.left='';
+    popup.style.right='';
+    popup.style.transform='';
+  }
+}
+
+function calClose(){
+  document.getElementById('cal-popup').style.display='none';
+  document.getElementById('cal-backdrop').style.display='none';
+  calActive=null;
+}
+
+function calPrev(){
+  if(calViewMonth===0){calViewMonth=11;calViewYear--;}else calViewMonth--;
+  calRender();
+}
+
+function calNext(){
+  if(calViewMonth===11){calViewMonth=0;calViewYear++;}else calViewMonth++;
+  calRender();
+}
+
+function calSelect(d){
+  d.setHours(0,0,0,0);
+  if(calActive==='start'){
+    calStartDate=d;
+    document.getElementById('start').value=calDateToStr(d);
+    const disp=document.getElementById('dp-start-display');
+    disp.textContent=calFormatDisplay(d);
+    disp.classList.remove('placeholder');
+    if(calEndDate&&calEndDate<calAddDays(d,MIN_RENTAL_DAYS)){
+      calEndDate=null;
+      document.getElementById('end').value='';
+      const ed=document.getElementById('dp-end-display');
+      ed.textContent='Select date';
+      ed.classList.add('placeholder');
+    }
+  } else {
+    calEndDate=d;
+    document.getElementById('end').value=calDateToStr(d);
+    const disp=document.getElementById('dp-end-display');
+    disp.textContent=calFormatDisplay(d);
+    disp.classList.remove('placeholder');
+  }
+  calClose();
+  calc();
+}
+</script>
+
+<!-- ── Date Picker Calendar ── -->
+<div id="cal-backdrop" onclick="calClose()" style="display:none;position:fixed;inset:0;z-index:999"></div>
+<div id="cal-popup" class="cal-popup" style="display:none">
+  <div class="cal-header">
+    <button type="button" class="cal-nav" id="cal-prev" onclick="calPrev()">&#8249;</button>
+    <span id="cal-month-year" class="cal-month-year"></span>
+    <button type="button" class="cal-nav" id="cal-next" onclick="calNext()">&#8250;</button>
+  </div>
+  <div class="cal-weekdays">
+    <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+  </div>
+  <div id="cal-days" class="cal-days"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wendy's Bike Rentals — แดชบอร์ด</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css">
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --color-background-primary: #ffffff;
+      --color-text-primary: #1d1d1f;
+      --color-text-secondary: #6e6e73;
+      --color-border-tertiary: #e0e0e0;
+      --shadow-card: 0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.06);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#f5f5f7;font-family:var(--font-sans)}
+    .db{background:#f5f5f7;min-height:100vh}
+
+    /* Max-width wrapper — used in header and main */
+    .wrap{max-width:1180px;margin:0 auto;padding:0 32px;width:100%}
+
+    /* Header */
+    .hdr{background:var(--color-background-primary);border-bottom:1px solid var(--color-border-tertiary);position:sticky;top:0;z-index:10}
+    .hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+    .hdr-left{display:flex;align-items:center;gap:12px}
+    .logo{width:36px;height:36px;background:#E91E63;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .hdr-title{font-size:14px;font-weight:600;color:var(--color-text-primary)}
+    .hdr-sub{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+    .hdr-right{display:flex;align-items:center;gap:10px}
+    .filter-wrap{display:flex;background:#f0f0f2;border-radius:9px;padding:3px;gap:2px}
+    .fbtn{font-size:11px;padding:5px 13px;border-radius:7px;border:none;background:transparent;color:var(--color-text-secondary);cursor:pointer;font-family:var(--font-sans);transition:all .15s}
+    .fbtn.active{background:var(--color-background-primary);color:var(--color-text-primary);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+    .ava{width:32px;height:32px;border-radius:50%;background:#E91E63;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;flex-shrink:0}
+
+    /* Main content area */
+    .main{padding:32px 32px 48px;display:flex;flex-direction:column;gap:20px;max-width:1180px;margin:0 auto;width:100%}
+
+    /* KPI cards */
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .kpi{background:var(--color-background-primary);border-radius:18px;border:1px solid var(--color-border-tertiary);padding:22px 22px 20px;position:relative;overflow:hidden;box-shadow:var(--shadow-card)}
+    .kpi-accent{position:absolute;top:0;left:0;right:0;height:3px;border-radius:18px 18px 0 0}
+    .kpi-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:10px;letter-spacing:0.02em}
+    .kpi-value{font-size:26px;font-weight:600;color:var(--color-text-primary);line-height:1.1}
+    .kpi-sub{font-size:11px;margin-top:8px}
+    .kpi-sub.up{color:#27500A}
+    .kpi-sub.warn{color:#633806}
+    .kpi-sub.neu{color:var(--color-text-secondary)}
+
+    /* Mid row: chart + nationality */
+    .mid-row{display:grid;grid-template-columns:1fr 300px;gap:20px}
+    .panel{background:var(--color-background-primary);border-radius:18px;border:1px solid var(--color-border-tertiary);padding:24px 26px;box-shadow:var(--shadow-card)}
+    .panel-title{font-size:13px;font-weight:600;color:var(--color-text-primary);margin-bottom:20px;display:flex;align-items:center;gap:7px}
+
+    /* Nationality bars */
+    .nat-row{display:flex;align-items:center;gap:10px;padding:8px 0}
+    .nat-label{font-size:12px;color:var(--color-text-secondary);width:76px;flex-shrink:0}
+    .nat-bar-out{flex:1;height:6px;background:#ebebed;border-radius:4px}
+    .nat-bar-in{height:6px;border-radius:4px;background:#E91E63}
+    .nat-pct{font-size:11px;color:var(--color-text-secondary);width:32px;text-align:right;flex-shrink:0}
+
+    /* Attention cards */
+    .attn-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .attn-item{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #f2f2f4}
+    .attn-item:last-child{border-bottom:none}
+    .attn-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+    .attn-detail{font-size:11px;color:var(--color-text-secondary);margin-top:3px}
+    .attn-time{font-size:12px;color:#854F0B;font-weight:600;flex-shrink:0}
+    .attn-date{font-size:12px;color:var(--color-text-secondary);flex-shrink:0}
+
+    /* AI insight box */
+    .ai-box{background:var(--color-background-primary);border-radius:18px;border:1px solid var(--color-border-tertiary);padding:26px 28px;box-shadow:var(--shadow-card)}
+    .ai-header{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+    .ai-dot{width:8px;height:8px;border-radius:50%;background:#E91E63}
+    .ai-title{font-size:13px;font-weight:600;color:var(--color-text-primary)}
+    .ai-items{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .ai-item{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:var(--color-text-secondary);padding:14px 16px;background:#f7f7f9;border-radius:12px;line-height:1.6;border:1px solid #ebebed}
+    .ai-item i{color:#E91E63;flex-shrink:0;margin-top:1px}
+
+    /* Booking table */
+    .tbl-wrap{background:var(--color-background-primary);border-radius:18px;border:1px solid var(--color-border-tertiary);overflow:hidden;box-shadow:var(--shadow-card)}
+    .tbl-head{padding:20px 26px;border-bottom:1px solid var(--color-border-tertiary)}
+    table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+    th{text-align:left;font-size:11px;font-weight:500;color:var(--color-text-secondary);padding:12px 18px;border-bottom:1px solid var(--color-border-tertiary);white-space:nowrap;letter-spacing:0.03em}
+    td{padding:15px 18px;border-bottom:1px solid #f2f2f4;color:var(--color-text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+    tr:last-child td{border-bottom:none}
+    tr:hover td{background:#fafafa}
+    .badge{display:inline-flex;align-items:center;font-size:10px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap}
+    .b-green{background:#EAF3DE;color:#27500A}
+    .b-yellow{background:#FAEEDA;color:#633806}
+    .b-blue{background:#E6F1FB;color:#0C447C}
+    .b-gray{background:#F1EFE8;color:#444441}
+    .b-red{background:#FCEBEB;color:#791F1F}
+
+    /* Responsive — tablet and below */
+    @media(max-width:768px){
+      .wrap{padding:0 14px}
+      .main{padding:18px 14px 32px;gap:14px}
+      .kpi-grid{grid-template-columns:1fr 1fr;gap:12px}
+      .kpi{padding:16px}
+      .mid-row{grid-template-columns:1fr}
+      .panel{padding:18px 18px}
+      #revenueChart{max-height:220px}
+      .attn-row{grid-template-columns:1fr}
+      .ai-items{grid-template-columns:1fr}
+      .ai-box{padding:18px}
+    }
+
+    /* Responsive — mobile only */
+    @media(max-width:480px){
+      body{overflow-x:hidden}
+      .db{overflow-x:hidden}
+      canvas{max-width:100%}
+      .hdr{position:static}
+      .hdr .wrap{flex-wrap:wrap;gap:10px;padding-top:14px;padding-bottom:14px}
+      .wrap{padding:0 12px}
+      .main{padding:14px 12px 28px;gap:12px}
+      .kpi-grid{grid-template-columns:1fr;gap:10px}
+      .kpi{padding:16px}
+      .kpi-value{font-size:22px}
+      .panel{padding:16px}
+      #revenueChart{max-height:180px}
+      .tbl-head{padding:14px 16px}
+      th{padding:10px 12px;font-size:10px}
+      td{padding:12px 12px;font-size:11px}
+    }
+  </style>
+</head>
+<body>
+
+<div class="db">
+  <div class="hdr">
+    <div class="wrap">
+      <div class="hdr-left">
+        <div class="logo"><i class="ti ti-motorbike" style="font-size:17px;color:#fff" aria-hidden="true"></i></div>
+        <div>
+          <div class="hdr-title">Wendy's Bike Rentals</div>
+          <div class="hdr-sub">แดชบอร์ดภาพรวม</div>
+        </div>
+      </div>
+      <div class="hdr-right">
+        <i class="ti ti-search" style="font-size:17px;color:var(--color-text-secondary);cursor:pointer" aria-label="ค้นหา"></i>
+        <div class="filter-wrap">
+          <button class="fbtn active" onclick="setFilter(this,'วันนี้')">วันนี้</button>
+          <button class="fbtn" onclick="setFilter(this,'7 วัน')">7 วัน</button>
+          <button class="fbtn" onclick="setFilter(this,'30 วัน')">30 วัน</button>
+          <button class="fbtn" onclick="setFilter(this,'1 ปี')">1 ปี</button>
+        </div>
+        <div class="ava" aria-label="Admin">W</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-accent" style="background:#22c55e"></div>
+        <div class="kpi-label">รายได้เดือนนี้</div>
+        <div id="kpi-revenue" class="kpi-value">— <span style="font-size:13px;font-weight:400;color:var(--color-text-secondary)">บาท</span></div>
+        <div class="kpi-sub up"><i class="ti ti-trending-up" style="font-size:11px;vertical-align:-1px" aria-hidden="true"></i> เดือนปัจจุบัน</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-accent" style="background:#E91E63"></div>
+        <div class="kpi-label">ยอดจองเดือนนี้</div>
+        <div id="kpi-bookings" class="kpi-value">— <span style="font-size:13px;font-weight:400;color:var(--color-text-secondary)">รายการ</span></div>
+        <div class="kpi-sub up"><i class="ti ti-trending-up" style="font-size:11px;vertical-align:-1px" aria-hidden="true"></i> เดือนปัจจุบัน</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-accent" style="background:#378ADD"></div>
+        <div class="kpi-label">รถว่างตอนนี้</div>
+        <div id="kpi-available" class="kpi-value">— <span style="font-size:13px;font-weight:400;color:var(--color-text-secondary)">คัน</span></div>
+        <div class="kpi-sub neu">พร้อมให้เช่า</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-accent" style="background:#EF9F27"></div>
+        <div class="kpi-label">รอติดต่อกลับ</div>
+        <div id="kpi-pending" class="kpi-value">— <span style="font-size:13px;font-weight:400;color:var(--color-text-secondary)">รายการ</span></div>
+        <div class="kpi-sub warn"><i class="ti ti-alert-circle" style="font-size:11px;vertical-align:-1px" aria-hidden="true"></i> ต้องรีบตอบ</div>
+      </div>
+    </div>
+
+    <div class="mid-row">
+      <div class="panel">
+        <div class="panel-title"><i class="ti ti-chart-line" style="font-size:14px;color:#E91E63" aria-hidden="true"></i>ภาพรวมรายได้</div>
+        <div style="position:relative;width:100%;height:180px">
+          <canvas id="revenueChart" role="img" aria-label="กราฟรายได้รายสัปดาห์: สัปดาห์ 1 = 8,200 | สัปดาห์ 2 = 12,500 | สัปดาห์ 3 = 9,800 | สัปดาห์ 4 = 18,000">รายได้: ส.1=8200, ส.2=12500, ส.3=9800, ส.4=18000 บาท</canvas>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><i class="ti ti-world" style="font-size:14px;color:#E91E63" aria-hidden="true"></i>สัญชาติลูกค้า</div>
+        <div id="nat-list"></div>
+      </div>
+    </div>
+
+    <div class="attn-row">
+      <div class="panel">
+        <div class="panel-title"><i class="ti ti-clock" style="font-size:14px;color:#EF9F27" aria-hidden="true"></i>รถต้องคืนวันนี้</div>
+        <div id="returns-today"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><i class="ti ti-bell" style="font-size:14px;color:#E91E63" aria-hidden="true"></i>คำขอใหม่ที่ยังไม่ได้ติดต่อ</div>
+        <div id="new-requests"></div>
+      </div>
+    </div>
+
+    <div class="ai-box">
+      <div class="ai-header">
+        <div class="ai-dot"></div>
+        <div class="ai-title">AI วิเคราะห์วันนี้</div>
+        <span id="ai-update-time" style="font-size:10px;background:#FBEAF0;color:#993556;padding:2px 8px;border-radius:20px;margin-left:auto">อัปเดตล่าสุด —</span>
+      </div>
+      <div id="ai-items" class="ai-items"></div>
+    </div>
+
+    <div class="tbl-wrap">
+      <div class="tbl-head">
+        <span style="font-size:13px;font-weight:500;color:var(--color-text-primary)"><i class="ti ti-list-details" style="font-size:14px;vertical-align:-2px;margin-right:6px;color:#E91E63" aria-hidden="true"></i>การจองล่าสุด</span>
+      </div>
+      <table>
+        <colgroup>
+          <col style="width:90px"><col style="width:90px"><col style="width:70px"><col style="width:120px"><col style="width:70px"><col style="width:70px"><col style="width:60px"><col style="width:80px">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>สถานะ</th><th>ลูกค้า</th><th>สัญชาติ</th><th>รถ</th><th>วันรับรถ</th><th>วันคืนรถ</th><th>จำนวนวัน</th><th>รายได้</th>
+          </tr>
+        </thead>
+        <tbody id="booking-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ── Config ──────────────────────────────────────────────────────
+const API_URL    = 'https://amon-44.app.n8n.cloud/webhook/dashboard-bookings';
+const TOTAL_BIKES = 8; // adjust to actual fleet size
+
+// ── Status mapping ──────────────────────────────────────────────
+const STATUS = {
+  'New Request': { th: 'ใหม่',       badge: 'b-yellow' },
+  'Contacted':   { th: 'ติดต่อแล้ว', badge: 'b-blue'   },
+  'Confirmed':   { th: 'ยืนยันแล้ว', badge: 'b-green'  },
+  'Returned':    { th: 'คืนรถแล้ว',  badge: 'b-gray'   },
+  'Cancelled':   { th: 'ยกเลิก',     badge: 'b-red'    },
+};
+
+// ── Nationality: English → Thai ─────────────────────────────────
+const NAT = {
+  'Thailand':'ไทย','Germany':'เยอรมนี','United Kingdom':'อังกฤษ',
+  'England':'อังกฤษ','France':'ฝรั่งเศส','Japan':'ญี่ปุ่น',
+  'China':'จีน','Australia':'ออสเตรเลีย','USA':'สหรัฐ',
+  'United States':'สหรัฐ','Netherlands':'เนเธอร์แลนด์','Sweden':'สวีเดน',
+  'Switzerland':'สวิตเซอร์แลนด์','Italy':'อิตาลี','Spain':'สเปน',
+  'Belgium':'เบลเยียม','Austria':'ออสเตรีย','Denmark':'เดนมาร์ก',
+  'Norway':'นอร์เวย์','Finland':'ฟินแลนด์','Russia':'รัสเซีย',
+};
+const EUROPEAN = [
+  'Germany','France','United Kingdom','England','Netherlands','Sweden',
+  'Switzerland','Italy','Spain','Belgium','Austria','Denmark','Norway','Finland',
+];
+
+const MONTHS_TH = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+
+// ── Mock fallback ───────────────────────────────────────────────
+const MOCK = { bookings: [
+  { id:'m1', createdAt:'2026-06-15T10:00:00Z', status:'Confirmed',   name:'John Smith',    nationality:'United Kingdom', bike:'Honda Click 125', pickupDate:'2026-06-15', pickupTime:'10:00', returnDate:'2026-06-18', days:'3 days', estimatedPrice:'900 THB'  },
+  { id:'m2', createdAt:'2026-06-14T11:28:45Z', status:'New Request', name:'Amon',          nationality:'Thailand',       bike:'Honda Click 125', pickupDate:'2026-06-16', pickupTime:'23:23', returnDate:'2026-06-24', days:'8 days', estimatedPrice:'2000 THB' },
+  { id:'m3', createdAt:'2026-06-14T09:00:00Z', status:'Contacted',   name:'Takeshi Mori',  nationality:'Japan',          bike:'Honda PCX 160',   pickupDate:'2026-06-17', pickupTime:'09:00', returnDate:'2026-06-21', days:'4 days', estimatedPrice:'1500 THB' },
+  { id:'m4', createdAt:'2026-06-10T08:00:00Z', status:'Returned',    name:'Michael Lee',   nationality:'Germany',        bike:'Honda Click 160', pickupDate:'2026-06-10', pickupTime:'08:00', returnDate:'2026-06-14', days:'4 days', estimatedPrice:'1200 THB' },
+  { id:'m5', createdAt:'2026-06-09T07:00:00Z', status:'Cancelled',   name:'Emma Davis',    nationality:'France',         bike:'Honda PCX 160',   pickupDate:'2026-06-12', pickupTime:'07:00', returnDate:'2026-06-14', days:'2 days', estimatedPrice:'0 THB'    },
+  { id:'m6', createdAt:'2026-06-01T09:00:00Z', status:'Returned',    name:'Hans Mueller',  nationality:'Germany',        bike:'Honda PCX 160',   pickupDate:'2026-06-01', pickupTime:'09:00', returnDate:'2026-06-07', days:'6 days', estimatedPrice:'2400 THB' },
+  { id:'m7', createdAt:'2026-06-05T10:00:00Z', status:'Returned',    name:'Claire Dupont', nationality:'France',         bike:'Honda Click 125', pickupDate:'2026-06-05', pickupTime:'10:00', returnDate:'2026-06-09', days:'4 days', estimatedPrice:'1200 THB' },
+  { id:'m8', createdAt:'2026-06-08T11:00:00Z', status:'Confirmed',   name:'Sophie Wright', nationality:'United Kingdom', bike:'Honda PCX 160',   pickupDate:'2026-06-08', pickupTime:'11:00', returnDate:'2026-06-12', days:'4 days', estimatedPrice:'1600 THB' },
+] };
+
+// ── Helpers ─────────────────────────────────────────────────────
+function parsePrice(str) {
+  if (!str) return 0;
+  return parseInt(str.replace(/[^0-9]/g, ''), 10) || 0;
+}
+
+function fmtDate(isoDate) {
+  if (!isoDate) return '—';
+  const d = new Date(isoDate + 'T00:00:00');
+  return d.getDate() + ' ' + MONTHS_TH[d.getMonth()];
+}
+
+function natTH(en) { return NAT[en] || en || '—'; }
+
+function weekIndex(isoDate) {
+  const day = new Date(isoDate + 'T00:00:00').getDate();
+  if (day <= 7)  return 0;
+  if (day <= 14) return 1;
+  if (day <= 21) return 2;
+  return 3;
+}
+
+// ── Chart instance (kept for updates) ───────────────────────────
+let revenueChart = null;
+
+// ── Main render ─────────────────────────────────────────────────
+function render(data) {
+  const bookings   = Array.isArray(data.bookings) ? data.bookings : [];
+  const now        = new Date();
+  const todayISO   = now.toISOString().slice(0, 10);
+  const thisYear   = now.getFullYear();
+  const thisMonth  = now.getMonth();
+
+  const monthBookings = bookings.filter(b => {
+    if (!b.pickupDate) return false;
+    const d = new Date(b.pickupDate + 'T00:00:00');
+    return d.getFullYear() === thisYear && d.getMonth() === thisMonth;
+  });
+  const active = b => b.status !== 'Cancelled';
+
+  // ── KPIs ─────────────────────────────────────────────────────
+  const revenue      = monthBookings.filter(active).reduce((s, b) => s + parsePrice(b.estimatedPrice), 0);
+  const bookingCount = monthBookings.length;
+  const pendingCount = bookings.filter(b => b.status === 'New Request').length;
+  const activeNow    = bookings.filter(b =>
+    b.status === 'Confirmed' && b.pickupDate <= todayISO && b.returnDate >= todayISO
+  ).length;
+  const available = Math.max(0, TOTAL_BIKES - activeNow);
+
+  document.getElementById('kpi-revenue').innerHTML   = revenue.toLocaleString() + ' <span style="font-size:13px;font-weight:400;color:var(--color-text-secondary)">บาท</span>';
+  document.getElementById('kpi-bookings').innerHTML  = bookingCount + ' <span style="font-size:13px;font-weight:400;color:var(--color-text-secondary)">รายการ</span>';
+  document.getElementById('kpi-available').innerHTML = available + ' <span style="font-size:13px;font-weight:400;color:var(--color-text-secondary)">คัน</span>';
+  document.getElementById('kpi-pending').innerHTML   = pendingCount + ' <span style="font-size:13px;font-weight:400;color:var(--color-text-secondary)">รายการ</span>';
+
+  // ── Weekly revenue chart ──────────────────────────────────────
+  const weekly = [0, 0, 0, 0];
+  monthBookings.filter(active).forEach(b => { weekly[weekIndex(b.pickupDate)] += parsePrice(b.estimatedPrice); });
+
+  const chartOpts = {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor:'#fff', titleColor:'#111', bodyColor:'#555',
+        borderColor:'#e0e0e0', borderWidth:1, padding:10,
+        callbacks: { label: ctx => ' ' + ctx.parsed.y.toLocaleString() + ' บาท' }
+      }
+    },
+    scales: {
+      x: { grid:{ display:false }, ticks:{ font:{ size:11 }, color:'#888' } },
+      y: { beginAtZero:true, grid:{ color:'rgba(0,0,0,0.04)' },
+           ticks:{ font:{ size:11 }, color:'#888', callback: v => (v/1000).toFixed(0)+'K' } }
+    }
+  };
+
+  if (revenueChart) {
+    revenueChart.data.datasets[0].data = weekly;
+    revenueChart.update();
+  } else {
+    revenueChart = new Chart(document.getElementById('revenueChart'), {
+      type: 'line',
+      data: {
+        labels: ['สัปดาห์ 1','สัปดาห์ 2','สัปดาห์ 3','สัปดาห์ 4'],
+        datasets: [{
+          label:'รายได้ (บาท)', data: weekly,
+          borderColor:'#E91E63', backgroundColor:'rgba(233,30,99,0.06)',
+          borderWidth:2, pointBackgroundColor:'#E91E63',
+          pointRadius:5, pointHoverRadius:7, tension:0.4, fill:true
+        }]
+      },
+      options: chartOpts
+    });
+  }
+
+  // ── Nationality bars (top 5) ──────────────────────────────────
+  const natCount = {};
+  monthBookings.filter(active).forEach(b => {
+    const n = natTH(b.nationality);
+    natCount[n] = (natCount[n] || 0) + 1;
+  });
+  const natTop   = Object.entries(natCount).sort((a,b) => b[1]-a[1]).slice(0, 5);
+  const natTotal = natTop.reduce((s,e) => s+e[1], 0) || 1;
+  document.getElementById('nat-list').innerHTML = natTop.length
+    ? natTop.map(([name, count]) => {
+        const pct = Math.round(count / natTotal * 100);
+        return `<div class="nat-row">
+          <span class="nat-label">${name}</span>
+          <div class="nat-bar-out"><div class="nat-bar-in" style="width:${pct}%"></div></div>
+          <span class="nat-pct">${pct}%</span>
+        </div>`;
+      }).join('')
+    : '<div style="font-size:12px;color:var(--color-text-secondary);padding:8px 0">ยังไม่มีข้อมูล</div>';
+
+  // ── Returns today ─────────────────────────────────────────────
+  const returnsToday = bookings.filter(b =>
+    b.returnDate === todayISO && (b.status === 'Confirmed' || b.status === 'Contacted')
+  );
+  document.getElementById('returns-today').innerHTML = returnsToday.length
+    ? returnsToday.slice(0,5).map(b => `
+        <div class="attn-item">
+          <div><div class="attn-name">${b.bike||'—'}</div><div class="attn-detail">${b.name||'—'}</div></div>
+          <div class="attn-time">${b.pickupTime||'—'}</div>
+        </div>`).join('')
+    : '<div style="font-size:12px;color:var(--color-text-secondary);padding:14px 0">ไม่มีรถคืนวันนี้</div>';
+
+  // ── New requests not yet contacted ───────────────────────────
+  const newReqs = bookings.filter(b => b.status === 'New Request');
+  document.getElementById('new-requests').innerHTML = newReqs.length
+    ? newReqs.slice(0,5).map(b => `
+        <div class="attn-item">
+          <div><div class="attn-name">${b.name||'—'}</div><div class="attn-detail">${b.bike||'—'}</div></div>
+          <div class="attn-date">${fmtDate(b.pickupDate)}</div>
+        </div>`).join('')
+    : '<div style="font-size:12px;color:var(--color-text-secondary);padding:14px 0">ไม่มีคำขอใหม่</div>';
+
+  // ── AI insights ───────────────────────────────────────────────
+  const bikeCount = {};
+  monthBookings.filter(active).forEach(b => {
+    const k = b.bike || 'ไม่ระบุ';
+    bikeCount[k] = (bikeCount[k] || 0) + 1;
+  });
+  const topBike      = Object.entries(bikeCount).sort((a,b) => b[1]-a[1])[0];
+  const nonCancelled = monthBookings.filter(active).length || 1;
+  const euroCount    = monthBookings.filter(b => active(b) && EUROPEAN.includes(b.nationality)).length;
+  const euroPct      = Math.round(euroCount / nonCancelled * 100);
+  const dayOfMonth   = now.getDate();
+  const daysInMonth  = new Date(thisYear, thisMonth + 1, 0).getDate();
+  const projected    = dayOfMonth > 0 ? Math.round(revenue / dayOfMonth * daysInMonth) : revenue;
+
+  document.getElementById('ai-items').innerHTML = `
+    <div class="ai-item"><i class="ti ti-award" style="font-size:14px" aria-hidden="true"></i><span>${topBike ? topBike[0]+' ถูกจองมากที่สุดในเดือนนี้' : 'ยังไม่มีข้อมูลการจองเดือนนี้'}</span></div>
+    <div class="ai-item"><i class="ti ti-globe" style="font-size:14px" aria-hidden="true"></i><span>ลูกค้าจากยุโรปคิดเป็น ${euroPct}% ของยอดจองทั้งหมด</span></div>
+    <div class="ai-item"><i class="ti ti-urgent" style="font-size:14px" aria-hidden="true"></i><span>มีคำขอจองใหม่ ${pendingCount} รายการที่ควรติดต่อภายในวันนี้</span></div>
+    <div class="ai-item"><i class="ti ti-chart-bar" style="font-size:14px" aria-hidden="true"></i><span>หากรักษาอัตราการจองปัจจุบัน คาดรายได้สิ้นเดือน <strong style="color:var(--color-text-primary)">${projected.toLocaleString()} บาท</strong></span></div>`;
+
+  const hh = String(now.getHours()).padStart(2,'0');
+  const mm = String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('ai-update-time').textContent = 'อัปเดตล่าสุด ' + hh + ':' + mm;
+
+  // ── Booking table ─────────────────────────────────────────────
+  const recent = [...bookings].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 10);
+  const tbody  = document.getElementById('booking-tbody');
+  tbody.innerHTML = recent.length
+    ? recent.map(b => {
+        const st          = STATUS[b.status] || { th: b.status||'—', badge:'b-gray' };
+        const isCancelled = b.status === 'Cancelled';
+        const priceStyle  = isCancelled ? 'color:var(--color-text-secondary)' : 'font-weight:500;color:#27500A';
+        const priceText   = isCancelled ? '—' : parsePrice(b.estimatedPrice).toLocaleString() + ' บาท';
+        const daysText    = b.days ? b.days.replace(/\s*days?\s*/i, '') + ' วัน' : '—';
+        return `<tr>
+          <td><span class="badge ${st.badge}">${st.th}</span></td>
+          <td>${b.name||'—'}</td>
+          <td>${natTH(b.nationality)}</td>
+          <td>${b.bike||'—'}</td>
+          <td>${fmtDate(b.pickupDate)}</td>
+          <td>${fmtDate(b.returnDate)}</td>
+          <td>${daysText}</td>
+          <td style="${priceStyle}">${priceText}</td>
+        </tr>`;
+      }).join('')
+    : '<tr><td colspan="8" style="text-align:center;color:var(--color-text-secondary);padding:24px">ไม่มีข้อมูลการจอง</td></tr>';
+}
+
+// ── Fetch with fallback ──────────────────────────────────────────
+async function loadData() {
+  try {
+    const res = await fetch(API_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    render(data);
+  } catch (err) {
+    console.warn('Dashboard: API unavailable, using mock data.', err.message);
+    render(MOCK);
+  }
+}
+
+// ── Filter buttons ───────────────────────────────────────────────
+function setFilter(el, label) {
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+loadData();
+</script>
+</body>
+</html>
